@@ -1,0 +1,3 @@
+## 2026-05-22 - [Mobile Navigation Accessibility & Delight]
+**Learning:** Standard mobile menu toggles often lack critical ARIA attributes (`aria-expanded`, `aria-controls`), making them difficult for screen reader users to navigate. Additionally, adding subtle entry animations (e.g., `slide-in-from-top-5`, `fade-in`) provides immediate visual feedback that makes the interface feel more responsive and polished.
+**Action:** Always ensure mobile menu buttons include `aria-label`, `aria-expanded`, and `aria-controls` attributes, and apply `tailwindcss-animate` utilities for smooth state transitions.
