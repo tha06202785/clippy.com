@@ -1,0 +1,3 @@
+## 2026-05-28 - [Mobile Menu Accessibility & Transitions]
+**Learning:** Icon-only buttons and interactive elements like mobile menus often lack the necessary ARIA attributes (`aria-label`, `aria-expanded`, `aria-controls`) to be truly accessible. Adding these, along with proper `id` associations, significantly improves the experience for screen reader users. Additionally, using `tailwindcss-animate` for entry/exit transitions adds a layer of polish that makes the UI feel more responsive and less jarring.
+**Action:** Always ensure mobile menu toggles have `aria-expanded` and `aria-controls`, and use `animate-in` classes for smooth state transitions.
