@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Upload, Sparkles, Loader2, CheckCircle2, AlertTriangle, X } from 'lucide-react';
+import { Upload, Sparkles, Loader2, CheckCircle2, AlertTriangle, X, Copy, Check } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
@@ -15,7 +15,19 @@ export const AIWizard = () => {
   const [step, setStep] = useState(1);
   const [isGenerating, setIsGenerating] = useState(false);
   const [description, setDescription] = useState('');
+  const [copied, setCopied] = useState(false);
   const [tags] = useState(['Renovated Kitchen', 'Ocean View', 'Smart Home', 'Private Pool']);
+
+  const handleCopy = async () => {
+    if (!description) return;
+    try {
+      await navigator.clipboard.writeText(description);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+  };
 
   const handleGenerate = () => {
     setIsGenerating(true);
@@ -98,10 +110,34 @@ export const AIWizard = () => {
           {step === 2 && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="space-y-2">
-                <Label htmlFor="ai-description" className="flex items-center gap-2">
-                  AI Generated Description
-                  <Badge variant="outline" className="text-[10px] uppercase tracking-wider text-violet-600 border-violet-200 bg-violet-50">Experimental</Badge>
-                </Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="ai-description" className="flex items-center gap-2">
+                    AI Generated Description
+                    <Badge variant="outline" className="text-[10px] uppercase tracking-wider text-violet-600 border-violet-200 bg-violet-50">Experimental</Badge>
+                  </Label>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className={cn(
+                      "h-8 px-2 transition-all duration-200",
+                      copied ? "text-emerald-600 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-700" : "text-slate-500 hover:text-slate-900"
+                    )}
+                    onClick={handleCopy}
+                    aria-label={copied ? "Description copied" : "Copy description to clipboard"}
+                  >
+                    {copied ? (
+                      <span className="flex items-center gap-1.5 animate-in fade-in zoom-in duration-200" aria-live="polite">
+                        <Check className="h-3.5 w-3.5" />
+                        <span className="text-xs font-medium">Copied!</span>
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1.5">
+                        <Copy className="h-3.5 w-3.5" />
+                        <span className="text-xs font-medium">Copy</span>
+                      </span>
+                    )}
+                  </Button>
+                </div>
                 <Textarea
                   id="ai-description"
                   value={description}
