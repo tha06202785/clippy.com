@@ -63,6 +63,8 @@ export const Navbar = () => {
               size="icon"
               onClick={() => setIsOpen(!isOpen)}
               className="text-slate-600"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
