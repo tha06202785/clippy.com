@@ -7,15 +7,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Upload, Sparkles, Loader2, CheckCircle2, AlertTriangle, X } from 'lucide-react';
+import { Upload, Sparkles, Loader2, CheckCircle2, AlertTriangle, X, Copy, Check } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 export const AIWizard = () => {
   const [step, setStep] = useState(1);
   const [isGenerating, setIsGenerating] = useState(false);
   const [description, setDescription] = useState('');
   const [tags] = useState(['Renovated Kitchen', 'Ocean View', 'Smart Home', 'Private Pool']);
+  const [isCopied, setIsCopied] = useState(false);
+  const { toast } = useToast();
 
   const handleGenerate = () => {
     setIsGenerating(true);
@@ -23,7 +26,29 @@ export const AIWizard = () => {
       setDescription("This stunning beachfront property offers the perfect blend of luxury and comfort. Featuring a recently renovated gourmet kitchen with top-of-the-line appliances, the home boasts breathtaking ocean views from every room. The integrated smart home system provides effortless control over lighting and security. Step outside to your own private infinity pool, a true oasis for relaxation.");
       setIsGenerating(false);
       setStep(2);
+      toast({
+        title: "Magic Complete! ✨",
+        description: "AI has generated your property description.",
+      });
     }, 2000);
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(description);
+      setIsCopied(true);
+      toast({
+        title: "Copied!",
+        description: "Description copied to clipboard.",
+      });
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch {
+      toast({
+        title: "Failed to copy",
+        description: "Please try again or copy manually.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -98,10 +123,34 @@ export const AIWizard = () => {
           {step === 2 && (
             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="space-y-2">
-                <Label htmlFor="ai-description" className="flex items-center gap-2">
-                  AI Generated Description
-                  <Badge variant="outline" className="text-[10px] uppercase tracking-wider text-violet-600 border-violet-200 bg-violet-50">Experimental</Badge>
-                </Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="ai-description" className="flex items-center gap-2">
+                    AI Generated Description
+                    <Badge variant="outline" className="text-[10px] uppercase tracking-wider text-violet-600 border-violet-200 bg-violet-50">Experimental</Badge>
+                  </Label>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className={cn(
+                      "h-8 px-2 transition-all duration-200",
+                      isCopied ? "text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50" : "text-slate-500"
+                    )}
+                    onClick={handleCopy}
+                    aria-label="Copy description to clipboard"
+                  >
+                    {isCopied ? (
+                      <div className="flex items-center gap-1 animate-in fade-in zoom-in duration-200">
+                        <Check className="h-3.5 w-3.5" />
+                        <span className="text-xs font-bold">Copied!</span>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-1">
+                        <Copy className="h-3.5 w-3.5" />
+                        <span className="text-xs">Copy</span>
+                      </div>
+                    )}
+                  </Button>
+                </div>
                 <Textarea
                   id="ai-description"
                   value={description}
